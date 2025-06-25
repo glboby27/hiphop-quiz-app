@@ -1,0 +1,56 @@
+[
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "발목 염좌(Ankle Sprains)의 원인과 예방 방법",
+    "answer": "점프, 턴 갑작스러운 방향 전환 등으로 인해 발복이 비틀리면서 발생, 예방은 강화 운동, 스트레칭, 적절한 신발",
+    "priority": 10,
+    "score": 5,
+    "id": 10001
+  },
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "무릅 부상(Knee Injuries)의 원인과 예방 방법",
+    "answer": "점프 착지, 비틀림 동작 등으로 인해 무릎에 과도한 부단이 가해지면서 발생, 예방은 근력 강화, 올바른 기술, 스트레칭",
+    "priority": 10,
+    "score": 5,
+    "id": 10002
+  },
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "허리 통증(Lower Back Pain)의 원인과 예방 방법",
+    "answer": "허리를 과도하게 굽히거나 비틀면서 발생, 예방은 코어 강화, 올바른 자세, 스트레칭",
+    "priority": 10,
+    "score": 5,
+    "id": 10003
+  },
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "근육 경련(Muscle Cramps)의 원인과 예방 방법",
+    "answer": "과도한 운동, 탈수, 미네랄 부족 등으로 발생, 예방은 충분한 수분 섭취, 균형 잡힌 식사, 스트레칭",
+    "priority": 10,
+    "score": 5,
+    "id": 10004
+  },
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "어깨 부상(Shoulder Injuries)의 원인과 예방 방법",
+    "answer": "팔을 과도하게 올리거나 돌리면서 발생, 예방은 근력 강화, 스트레칭, 올바른 기술",
+    "priority": 10,
+    "score": 5,
+    "id": 10005
+  },
+  {
+    "category": "부상 관리 및 회복",
+    "subcategory": "",
+    "question": "응급 처치 중 R.I.C.E. 요법",
+    "answer": "Rest(휴식), Ice(냉찜질): 하루 수회 15~20분간 냉찜질로 부기/통증 감소, Compression(압박):압박 붕대로 부기/출혈 감소, Elevation(거상):부상 부위를 심장보다 높게 올려 부기/통증 감소",
+    "priority": 5,
+    "score": 5,
+    "id": 10006
+  }
+]

@@ -1,0 +1,92 @@
+[
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹의 역사 및 발전 과정",
+    "answer": "1970년대 로스앤젤레스 클럽씬에서 시작, 디스코 음악, 창시자는 타이론 프락터, 빌 굿슨",
+    "priority": 10,
+    "score": 5,
+    "id": 3501
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹의 기본 동작들",
+    "answer": "트월, 익스텐션, 포즈, 워킹, 네스티, 지골로, 턴, 핸드컨트롤",
+    "priority": 5,
+    "score": 5,
+    "id": 3502
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 트월(Twirl)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3503
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 익스텐션(Extension)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3504
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 포즈(Pose)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3505
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 워킹(Walking)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3506
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 네스티(Nasty)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3507
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 지골로(Gigolo)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3508
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 턴(Turn)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3509
+  },
+  {
+    "category": "힙합댄스의 주요 스타일",
+    "subcategory": "와킹",
+    "question": "와킹 기본 동작 중 핸드컨트롤(Hand control)",
+    "answer": "",
+    "priority": 0,
+    "score": 5,
+    "id": 3510
+  }
+]

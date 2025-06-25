@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>힙합 댄스 퀴즈</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">🎵 힙합 댄스 퀴즈 🎵</h1>
+            <p class="subtitle">힙합 댄스의 역사와 기술을 배워보세요!</p>
+        </header>
+
+        <div class="quiz-container">
+            <!-- 시작 화면 -->
+            <div id="start-screen" class="screen">
+                <div class="start-content">
+                    <h2>퀴즈 시작하기</h2>
+                    <div class="quiz-settings">
+                        <h3>퀴즈 설정</h3>
+                        <div class="setting-group">
+                            <label for="question-count">문제 수:</label>
+                            <select id="question-count">
+                                <option value="5">5문제</option>
+                                <option value="10">10문제</option>
+                                <option value="15">15문제</option>
+                                <option value="20" selected>20문제</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="time-limit">시간 제한:</label>
+                            <select id="time-limit">
+                                <option value="0">제한 없음</option>
+                                <option value="5" selected>5초</option>
+                                <option value="10">10초</option>
+                                <option value="15">15초</option>
+                                <option value="30">30초</option>
+                                <option value="60">1분</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="priority-level">중요도:</label>
+                            <select id="priority-level">
+                                <option value="high" selected>높음</option>
+                                <option value="normal">보통</option>
+                            </select>
+                        </div>
+                        <div class="setting-group">
+                            <label for="auto-next">자동 넘김:</label>
+                            <select id="auto-next">
+                                <option value="0">없음</option>
+                                <option value="3">3초</option>
+                                <option value="5" selected>5초</option>
+                                <option value="10">10초</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button id="start-btn" class="start-btn">퀴즈 시작!</button>
+                </div>
+            </div>
+
+            <!-- 퀴즈 화면 -->
+            <div id="quiz-screen" class="screen">
+                <div class="quiz-header">
+                    <div class="progress-info">
+                        <span id="current-question">1</span> / <span id="total-questions">20</span>
+                    </div>
+                    <div class="timer-container">
+                        <div id="timer" class="timer">00:05</div>
+                        <button id="pause-resume-btn" class="pause-resume-btn">
+                            <span id="pause-icon">⏸️</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="home-from-quiz-btn" class="home-from-quiz-btn">처음 화면으로</button>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <span id="question-category" class="category-tag">기초와 역사</span>
+                        <span id="question-subcategory" class="subcategory-tag">브레이킹</span>
+                    </div>
+                    <h2 id="question-text" class="question-text">질문이 여기에 표시됩니다.</h2>
+                </div>
+
+                <div class="answer-container">
+                    <div class="answer-buttons">
+                        <button id="skip-btn" class="skip-btn">건너뛰기</button>
+                    </div>
+                </div>
+
+                <!-- 답변 표시 영역 -->
+                <div id="answer-display" class="answer-display hidden">
+                    <div class="answer-header">
+                        <h3>답안</h3>
+                        <div class="auto-next-timer-container">
+                            <div id="auto-next-timer" class="auto-next-timer">다음 문제</div>
+                            <button id="auto-next-pause-btn" class="pause-resume-btn">
+                                <span id="auto-next-pause-icon">⏸️</span>
+                            </button>
+                        </div>
+                    </div>
+                    <p id="correct-answer-text"></p>
+                </div>
+            </div>
+
+            <!-- 결과 화면 -->
+            <div id="result-screen" class="screen">
+                <div class="result-content">
+                    <h2>이번 퀴즈 문제와 답안</h2>
+                    <div id="question-results" class="question-results"></div>
+                    <div class="result-buttons">
+                        <button id="retry-btn" class="retry-btn">다시 풀기</button>
+                        <button id="home-btn" class="home-btn">홈으로</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 

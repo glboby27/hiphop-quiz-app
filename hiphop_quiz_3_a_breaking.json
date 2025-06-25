@@ -1,0 +1,137 @@
+[
+  {
+    "id": 3001,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크댄스의 역사 및 발전 과정",
+    "answer":"1970년대 초반 뉴욕 브롱스, DJ 쿨허크가 브레이크 부분을 반복해서 틀어줌으로써 댄서들이 춤추는 시간을 늘림, 브레이커, 비보이, 비걸",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 3002,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크댄스의 동작 구성",
+    "answer":"탑록(서서 추는 동작), 다운록(바닥에서 추는 동작), 파워 무브(공중 동작 및 회전), 프리즈(동작 중 정지)",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 3003,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크댄스의 기본 동작들",
+    "answer":"투스텝, 킥, 사이드스텝, 인디언스텝, 디깅, 말취스텝, 찰리락, 식스스텝, 프론트셔플, 백셔플, 씨씨, 킥아웃",
+    "priority":5,
+    "score":5
+  },
+  {
+    "id": 3004,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 투스텝(Two step)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3005,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 킥(Kick)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3006,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 사이드스텝(Side step)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3007,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 인디언스텝(Indian step)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3008,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 디깅(Digging)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3009,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 말취스텝(March step)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3010,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 찰리락(Charlie rock)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3011,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 식스스텝(6step)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3012,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 프론트셔플(Front shuffle)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3013,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 백셔플(Back shuffle)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3014,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 씨씨(CC's)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3015,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"브레이크댄스",
+    "question":"브레이크킹 기본 동작 중 킥아웃(Kick out)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  }
+]

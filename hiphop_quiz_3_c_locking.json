@@ -1,0 +1,191 @@
+[
+  {
+    "id": 3201,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹의 역사 및 발전 과정",
+    "answer":"1960년대 후반 로스앤젤레스에서 돈 캠벨에 의해 창시, 돈 캠벨은 더 락커즈 라는 그룹을 결성하여 락킹을 대중화",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 3202,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹의 기본 동작들",
+    "answer":"락, 트월, 펀치, 포인트, 클랩, 스쿠밧, 스쿠밧합, 스쿠비두, 스탑앤고, 스캇, 리오워크, 핌프워크, 캠벨워크, 히치하이크, 폭스바겐, 위치어웨이, 씩, 플레잉기타, 핸드쉐이크",
+    "priority":5,
+    "score":5
+  },
+  {
+    "id": 3203,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 락(Lock)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3204,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 트월(Twirl)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3205,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 펀치(Punch)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3206,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 포인트(Point)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3207,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 클랩(Clap)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3208,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 스쿠밧(Scoobot)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3209,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 스쿠밧합(Scoobot Hop)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3210,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 스쿠비두(Scooby Doo)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3211,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 스탑앤고(Stop and Go)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3212,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 스키터래빗(Skeeter Rabbit)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3213,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 리오워크(Leo Walk)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3214,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 핌프워크(Pimp Walk)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3215,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 캠벨워크(Campbell Walk)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3216,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 히치하이크(Hitch hike)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3217,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 폭스바겐(Volkswagon)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3218,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 위치어웨이(Which a Way)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3219,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 씩(Seek)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3220,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 플레잉기타(Playing Guitar)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3221,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"락킹",
+    "question":"락킹 기본 동작 중 핸드쉐이크(Hand Shake)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  }
+] 

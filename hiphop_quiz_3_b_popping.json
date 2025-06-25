@@ -1,0 +1,128 @@
+[
+  {
+    "id": 3101,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"팝핑의 역사 및 발전 과정",
+    "answer":"1970년대 캘리포니아의 프레즈노에서 부갈루 샘에 의해 창시, 부갈루 샘은 자신의 동생 팝핀 피트와 일렉트릭 부갈루즈를 결성하여 팝핑을 대중화",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 3102,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑의 기본 동작들",
+    "answer":"프레즈노, 워크아웃, 레그롤, 리프트, 웨이브, 스퀘어크로우, 올드맨, 퍼펫, 텃팅, 애니메이션, 로봇팅, 부갈루",
+    "priority":5,
+    "score":5
+  },
+  {
+    "id": 3103,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 프레즈노(Fresno)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3104,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 워크아웃(Walk Out)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3105,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 레그롤(Leg Roll)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3106,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 리프트(Lift)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3107,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 웨이브(Wave)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3108,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 스퀘어크로우(Scarecrow)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3109,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 올드맨(Old Man)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3110,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 퍼펫(Puppet)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3111,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 텃팅(Tutting)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3112,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 애니메이션(Animation)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3113,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 로봇팅(Roboting)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 3114,
+    "category":"힙합댄스의 주요 스타일",
+    "subcategory":"팝핑",
+    "question":"파핑 기본 동작 중 부갈루(Boogaloo)",
+    "answer":"",
+    "priority":0,
+    "score":5
+  }
+]

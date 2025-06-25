@@ -1,0 +1,209 @@
+[
+  {
+    "id": 1001,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"힙합댄스의 정의",
+    "answer":"1970년대 미국 뉴욕의 브롱스 지역에서 시작된 힙합 문화의 중요한 요수 중 하나",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1002,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"힙합댄스의 특징",
+    "answer":"자유로움, 창의성, 즉흥성, 리듬, 비트, 다양한 스타일, 문화적 배경, 커뮤니티와 소통",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1003,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"브레이킹의 기원",
+    "answer":"동부 힙합댄스의 기초가 되었으며 주로 브롱스 거리와 파티에서 발전",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1004,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"브레이킹 구성 요소",
+    "answer":"탑록, 다운록, 파워무브, 프리즈",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1005,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"브레이크비트",
+    "answer":"DJ쿨허크가 도입한 브레이크비트에 맞춰 댄서들이 다양한 동작을 선보이기 시작",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1006,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"1980년대 브레이크댄스를 대중적으로 알린 영화",
+    "answer":"Wild Style, Beat Street",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 1007,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"뉴욕 힙합씬에서 유명한 브레이크댄스 크루",
+    "answer":"락 스테이디 크루, 뉴욕 시티 브레이커스",
+    "priority":0,
+    "score":5
+  },
+  {
+    "id": 1008,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"1990년대 등장한 뉴스쿨 장르",
+    "answer":"하우스댄스, 크럼프",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1009,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"서부 힙합댄스 기원",
+    "answer":"1970년대 캘리포니아 펑크스타일",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1010,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"서부 힙합댄스 대표 장르",
+    "answer":"팝핑, 락킹",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1011,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"팝핑의 기원 및 특징",
+    "answer":"캘리포니아 프레즈노 지역에서 시작, 근육을 빠르게 수축\/이완시키는 독특한 동작이 특징",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1012,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"팝핑 창시자와 대중화를 이끈 크루",
+    "answer":"부갈루 샘이 이끄는 일렉트릭 부갈루 크루가 팝핑 대중화",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1013,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"1980년대 대중화를 이끈 TV쇼",
+    "answer":"Soul Train",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1014,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"크럼프 창시자",
+    "answer":"티츠(Tight Eyez), 빅 미조(Big Mijo)",
+    "priority":5,
+    "score":5
+  },
+  {
+    "id": 1015,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"힙합 문화의 창시자",
+    "answer":"아프리카 밤바타",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1016,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"아프리카 밤바타가 창설한 조직",
+    "answer":"유니버설 줄루 네이션",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1017,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"유니버설 줄루 네이션 창설 목적",
+    "answer":"힙합 문화를 통해 평화, 사랑, 단합, 즐거움을 추구하며, 갱폭력을 줄이고 청소년들에게 긍정적인 영향 주기 위함",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1018,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"힙합의 4대 요소",
+    "answer":"디제잉(DJing), 엠씨(MCing), 브레이킹(Breaking), 그래피티(Graffiti Art)",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1019,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"힙합의 4대 정신",
+    "answer":"사랑(Love), 평화(Peace), 단합(Unity), 즐거움(Having Fun)",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1020,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"브레이크비트 기술 개발한 사람",
+    "answer":"DJ 쿨허크",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1021,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"DJ 쿨허크가 개발한 DJ 기법",
+    "answer":"메리-고-라운드, 두 개의 턴테이블을 사용하여 동일한 곡의 브레이크(드럼 솔로) 부분을 반복 재생하는 기법",
+    "priority":10,
+    "score":5
+  },
+  {
+    "id": 1022,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"메리-고-라운드의 다름 이름",
+    "answer":"브레이크비트 루핑, 브레이크비트 반복",
+    "priority":5,
+    "score":5
+  },
+  {
+    "id": 1023,
+    "category":"힙합댄스의 기초와 역사",
+    "subcategory":"",
+    "question":"메리-고-라운드의 영향",
+    "answer":"브레이크댄서들이 긴 시간동안 비트에 맞춰 춤을 출 수 있게 함으로써, 브레이크 댄스 발전에 영향",
+    "priority":5,
+    "score":5
+  }
+]
