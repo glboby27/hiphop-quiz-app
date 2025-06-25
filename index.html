@@ -59,6 +59,7 @@
                         </div>
                     </div>
                     <button id="start-btn" class="start-btn">퀴즈 시작!</button>
+                    <button id="view-all-btn" class="view-all-btn">전체 문제 보기</button>
                 </div>
             </div>
 
@@ -106,6 +107,31 @@
                         </div>
                     </div>
                     <p id="correct-answer-text"></p>
+                </div>
+            </div>
+
+            <!-- 전체 문제 보기 화면 -->
+            <div id="all-questions-screen" class="screen">
+                <div class="all-questions-content">
+                    <div class="all-questions-header">
+                        <div class="title-section">
+                            <h2>전체 문제 목록</h2>
+                            <span class="total-questions-count">총 <span id="total-questions-count">0</span>문제</span>
+                        </div>
+                        <div class="auto-scroll-controls">
+                            <label for="auto-scroll-toggle">자동 스크롤:</label>
+                            <input type="checkbox" id="auto-scroll-toggle" checked>
+                            <span class="auto-scroll-status">ON</span>
+                            <label for="scroll-speed">속도:</label>
+                            <select id="scroll-speed">
+                                <option value="slow" selected>천천히</option>
+                                <option value="normal">보통</option>
+                                <option value="fast">빠르게</option>
+                            </select>
+                        </div>
+                        <button id="home-from-all-btn" class="home-btn">첫 화면으로</button>
+                    </div>
+                    <div id="all-questions-list" class="all-questions-list"></div>
                 </div>
             </div>
 

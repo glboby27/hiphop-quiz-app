@@ -16,6 +16,10 @@ class HipHopQuizApp {
         this.results = [];
         this.answerShown = false;
         this.usedQuestionIds = new Set(); // 사용된 문제 ID 추적
+        this.lastScrollPosition = 0;
+        this.autoScrollInterval = null;
+        this.isAutoScrolling = true; // 기본값: ON
+        this.scrollSpeed = 'slow'; // 기본값: 천천히
         
         this.initializeElements();
         this.loadQuizData();
@@ -131,6 +135,14 @@ class HipHopQuizApp {
         this.homeBtn.addEventListener('click', () => {
             this.showStartScreen();
         });
+
+        document.getElementById('view-all-btn').addEventListener('click', () => this.showAllQuestions());
+        document.getElementById('home-from-all-btn').addEventListener('click', () => this.showStartScreen());
+        document.getElementById('retry-btn').addEventListener('click', () => this.retryQuiz());
+        document.getElementById('home-btn').addEventListener('click', () => this.showStartScreen());
+        document.getElementById('skip-btn').addEventListener('click', () => this.skipQuestion());
+        document.getElementById('auto-scroll-toggle').addEventListener('change', (e) => this.toggleAutoScroll(e));
+        document.getElementById('scroll-speed').addEventListener('change', (e) => this.changeScrollSpeed(e));
     }
 
     startQuiz() {
@@ -269,29 +281,15 @@ class HipHopQuizApp {
     }
 
     showQuizScreen() {
-        console.log('showQuizScreen called');
-        console.log('startScreen:', this.startScreen);
-        console.log('quizScreen:', this.quizScreen);
-        console.log('resultScreen:', this.resultScreen);
-        
-        this.startScreen.style.display = 'none';
-        this.resultScreen.style.display = 'none';
-        this.quizScreen.style.display = 'block';
-        
-        console.log('Screen display updated');
+        this.showScreen('quiz-screen');
     }
 
     showResultScreen() {
-        this.startScreen.style.display = 'none';
-        this.quizScreen.style.display = 'none';
-        this.resultScreen.style.display = 'block';
-        this.displayResults();
+        this.showScreen('result-screen');
     }
 
     showStartScreen() {
-        this.quizScreen.style.display = 'none';
-        this.resultScreen.style.display = 'none';
-        this.startScreen.style.display = 'block';
+        this.showScreen('start-screen');
         this.resetQuiz();
     }
 
@@ -527,7 +525,20 @@ class HipHopQuizApp {
             this.questionCountSelect.value = this.questionCount.toString();
             this.timeLimitSelect.value = this.timeLimit.toString();
             document.getElementById('priority-level').value = settings.priorityLevel || 'high';
-            document.getElementById('auto-next').value = settings.autoNext || '0';
+            document.getElementById('auto-next').value = settings.autoNext || '5';
+            document.getElementById('scroll-speed').value = settings.scrollSpeed || 'slow';
+            this.scrollSpeed = settings.scrollSpeed || 'slow';
+            
+            // 자동 스크롤 상태 불러오기
+            if (settings.autoScroll !== undefined) {
+                this.isAutoScrolling = settings.autoScroll;
+                document.getElementById('auto-scroll-toggle').checked = this.isAutoScrolling;
+                const statusElement = document.querySelector('.auto-scroll-status');
+                if (statusElement) {
+                    statusElement.textContent = this.isAutoScrolling ? 'ON' : 'OFF';
+                    statusElement.style.color = this.isAutoScrolling ? '#28a745' : '#6c757d';
+                }
+            }
         }
     }
 
@@ -537,13 +548,155 @@ class HipHopQuizApp {
             questionCount: parseInt(this.questionCountSelect.value),
             timeLimit: parseInt(this.timeLimitSelect.value),
             priorityLevel: document.getElementById('priority-level').value,
-            autoNext: document.getElementById('auto-next').value
+            autoNext: document.getElementById('auto-next').value,
+            scrollSpeed: document.getElementById('scroll-speed').value,
+            autoScroll: this.isAutoScrolling
         };
         localStorage.setItem('hiphopQuizAppSettings', JSON.stringify(settings));
     }
 
     skipQuestion() {
         this.nextQuestion();
+    }
+
+    showAllQuestions() {
+        this.saveScrollPosition();
+        this.displayAllQuestions();
+        this.showScreen('all-questions-screen');
+        this.restoreScrollPosition();
+        
+        // 자동 스크롤이 ON이면 시작
+        if (this.isAutoScrolling) {
+            this.startAutoScroll();
+        }
+    }
+
+    displayAllQuestions() {
+        const container = document.getElementById('all-questions-list');
+        const totalCountElement = document.getElementById('total-questions-count');
+        
+        container.innerHTML = '';
+        
+        // 총 문제 수 업데이트
+        totalCountElement.textContent = this.quizData.length;
+
+        this.quizData.forEach((question, index) => {
+            const questionElement = document.createElement('div');
+            questionElement.className = 'all-question-item';
+            questionElement.innerHTML = `
+                <div class="all-question-header">
+                    <span class="all-question-number">${index + 1}</span>
+                    <span class="all-question-category">${question.category} - ${question.subcategory}</span>
+                </div>
+                <div class="all-question-content">
+                    <p><strong>질문:</strong> ${question.question}</p>
+                    <p><strong>답안:</strong> ${question.answer}</p>
+                </div>
+            `;
+            container.appendChild(questionElement);
+        });
+    }
+
+    toggleAutoScroll(e) {
+        this.isAutoScrolling = e.target.checked;
+        const statusElement = document.querySelector('.auto-scroll-status');
+        
+        if (this.isAutoScrolling) {
+            statusElement.textContent = 'ON';
+            statusElement.style.color = '#28a745';
+            this.startAutoScroll();
+        } else {
+            statusElement.textContent = 'OFF';
+            statusElement.style.color = '#6c757d';
+            this.stopAutoScroll();
+        }
+    }
+
+    startAutoScroll() {
+        if (this.autoScrollInterval) {
+            clearInterval(this.autoScrollInterval);
+        }
+        
+        const container = document.getElementById('all-questions-list');
+        const interval = this.getScrollInterval();
+        
+        this.autoScrollInterval = setInterval(() => {
+            if (container.scrollTop >= container.scrollHeight - container.clientHeight) {
+                // 맨 아래에 도달하면 맨 위로
+                container.scrollTop = 0;
+            } else {
+                // 선택된 속도로 스크롤
+                container.scrollTop += 1;
+            }
+        }, interval);
+    }
+
+    stopAutoScroll() {
+        if (this.autoScrollInterval) {
+            clearInterval(this.autoScrollInterval);
+            this.autoScrollInterval = null;
+        }
+    }
+
+    saveScrollPosition() {
+        const container = document.getElementById('all-questions-list');
+        if (container) {
+            this.lastScrollPosition = container.scrollTop;
+        }
+    }
+
+    restoreScrollPosition() {
+        const container = document.getElementById('all-questions-list');
+        if (container && this.lastScrollPosition > 0) {
+            setTimeout(() => {
+                container.scrollTop = this.lastScrollPosition;
+            }, 100);
+        }
+    }
+
+    retryQuiz() {
+        this.resetQuiz();
+        this.showStartScreen();
+    }
+
+    showScreen(screenId) {
+        // 모든 화면 숨기기
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        
+        // 현재 화면에서 나갈 때 스크롤 위치 저장
+        if (document.getElementById('all-questions-screen').classList.contains('active')) {
+            this.saveScrollPosition();
+            this.stopAutoScroll();
+        }
+        
+        // 지정된 화면 보이기
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    changeScrollSpeed(e) {
+        this.scrollSpeed = e.target.value;
+        console.log('Scroll speed changed to:', this.scrollSpeed);
+        
+        // 자동 스크롤이 실행 중이면 새로운 속도로 재시작
+        if (this.isAutoScrolling) {
+            this.stopAutoScroll();
+            this.startAutoScroll();
+        }
+    }
+
+    getScrollInterval() {
+        switch (this.scrollSpeed) {
+            case 'slow':
+                return 50;  // 50ms마다 → 20px/초 (천천히)
+            case 'normal':
+                return 25;  // 25ms마다 → 40px/초 (보통)
+            case 'fast':
+                return 12;  // 12ms마다 → 약 83px/초 (빠르게)
+            default:
+                return 50;
+        }
     }
 }
 
