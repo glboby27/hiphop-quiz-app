@@ -11,8 +11,8 @@
   {
     "category": "지도 방법",
     "subcategory": "",
-    "question": "시작 학습자(Visual Learner)의 특징 및 지도 방법",
-    "answer": "그림, 영상, 도표를 잘 이해하므로, 시연, 비디오 활용, 도표와 그림으로 설명",
+    "question": "시각 학습자(Visual Learner)의 특징 및 지도 방법",
+    "answer": "특징 : 그림, 영상, 도표를 잘 이해함\n지도 : 시연, 비디오 활용, 도표와 그림으로 설명",
     "priority": 10,
     "score": 5,
     "id": 8002
@@ -21,7 +21,7 @@
     "category": "지도 방법",
     "subcategory": "",
     "question": "청각 학습자(Auditory Learner)의 특징 및 지도 방법",
-    "answer": "듣고 말하며 배우는 것을 선호하므로, 구두 설명, 음악 활용, 질문과 토론",
+    "answer": "특징 : 듣고 말하며 배우는 것을 선호함\n지도 : 구두 설명, 음악 활용, 질문과 토론",
     "priority": 10,
     "score": 5,
     "id": 8003
@@ -30,7 +30,7 @@
     "category": "지도 방법",
     "subcategory": "",
     "question": "신체 운동 학습자(Kinesthetic Learner)의 특징 및 지도 방법",
-    "answer": "몸을 움직이며 배우는 것을 선호하므로, 실습 중심, 역할 교환, 즉흥 연습",
+    "answer": "특징 : 몸을 움직이며 배우는 것을 선호함\n지도 : 실습 중심, 역할 교환, 즉흥 연습",
     "priority": 10,
     "score": 5,
     "id": 8004
@@ -39,7 +39,7 @@
     "category": "지도 방법",
     "subcategory": "",
     "question": "읽기/쓰기 학습자(Reading/Writing Learner)의 특징 및 지도 방법",
-    "answer": "읽고 쓰는 것을 통해 정보를 이해하므로, 노트 작성, 문서 제공, 글로 설명",
+    "answer": "특징 : 읽고 쓰는 것을 통해 정보를 이해함\n지도 : 노트 작성, 문서 제공, 글로 설명",
     "priority": 10,
     "score": 5,
     "id": 8005

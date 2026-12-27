@@ -19,6 +19,10 @@ const QUIZ_FILES = [
 const EXCLUDED_IDS = new Set([1003, 1004, 1006, 1007, 5003]);
 
 const SETTINGS_KEY = 'hiphopQuizAppSettings';
+const SETTINGS_VERSION = 2;
+const PROGRESS_KEY = 'hiphopQuizAppProgress';
+const RECENT_LIMIT = 40; // 최근에 나온 이만큼은 되도록 다시 내지 않는다
+const READING_SPEED = 8; // 초당 글자 수. 긴 답은 이 속도에 맞춰 더 오래 보여준다
 const STYLE_CATEGORY = '힙합댄스의 주요 스타일';
 
 // 분야별 [슬리브 색, 라벨 색]. 주요 스타일은 subcategory로 나눈다.
@@ -86,10 +90,37 @@ function selectBalancedQuestions(questions, count) {
     return shuffle(selected);
 }
 
+// 최근에 나온 문제는 새 문제가 모자랄 때만 쓴다.
+function selectQuestions(questions, count, recentIds) {
+    const recent = new Set(recentIds);
+    const fresh = selectBalancedQuestions(questions.filter(q => !recent.has(q.id)), count);
+    const rest = selectBalancedQuestions(questions.filter(q => recent.has(q.id)), count - fresh.length);
+    return shuffle([...fresh, ...rest]);
+}
+
+function readStorage(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key));
+    } catch (error) {
+        console.warn(`Failed to read ${key}:`, error);
+        return null;
+    }
+}
+
+function writeStorage(key, value) {
+    try {
+        localStorage.setItem(key, JSON.stringify(value));
+    } catch (error) {
+        console.warn(`Failed to write ${key}:`, error);
+    }
+}
+
 class HipHopQuizApp {
     constructor() {
         this.quizData = [];
         this.questions = [];
+        this.grades = [];        // 문제별 'known' | 'unknown' | 'none'(건너뜀, 시간 초과)
+        this.excludedGroups = new Set();
         this.index = 0;
         this.phase = 'question'; // 'question'(A면) | 'answer'(B면)
         this.limit = 0;          // 현재 면의 제한 시간. 0이면 직접 넘긴다.
@@ -98,6 +129,10 @@ class HipHopQuizApp {
         this.clock = null;
         this.scrollTimer = null;
         this.lastScrollPosition = 0;
+
+        const progress = readStorage(PROGRESS_KEY) || {};
+        this.unknownIds = new Set(progress.unknown || []);
+        this.recentIds = progress.recent || [];
 
         this.loadSettings();
         this.bindEvents();
@@ -116,11 +151,13 @@ class HipHopQuizApp {
                 return [];
             }
         }));
-        this.quizData = files.flat().filter(q => !EXCLUDED_IDS.has(q.id));
+        this.quizData = files.flat()
+            .filter(q => !EXCLUDED_IDS.has(q.id) && q.question.trim() && q.answer.trim());
         const empty = this.quizData.length === 0;
         $('load-error').hidden = !empty;
-        $('start-btn').disabled = empty;
         $('view-all-btn').disabled = empty;
+        this.renderGroupList();
+        this.updateStart();
     }
 
     bindEvents() {
@@ -128,14 +165,39 @@ class HipHopQuizApp {
             e.preventDefault();
             this.startQuiz();
         });
-        $('settings').addEventListener('change', () => this.saveSettings());
+        $('settings').addEventListener('change', () => {
+            this.saveSettings();
+            this.updateStart();
+        });
+        $('review-btn').addEventListener('click', () => this.startReview());
+        $('groups-btn').addEventListener('click', () => $('groups-dialog').showModal());
+        $('group-list').addEventListener('change', () => this.updateGroups());
+        $('groups-toggle').addEventListener('click', () => {
+            const checked = this.excludedGroups.size > 0;
+            $('group-list').querySelectorAll('input').forEach(input => { input.checked = checked; });
+            this.updateGroups();
+        });
+        // 하나도 고르지 않고 닫으면 전체로 되돌린다
+        $('groups-dialog').addEventListener('close', () => {
+            if ($('group-list').querySelector('input:checked')) return;
+            $('group-list').querySelectorAll('input').forEach(input => { input.checked = true; });
+            this.updateGroups();
+        });
         $('view-all-btn').addEventListener('click', () => this.showAllQuestions());
 
-        $('next-btn').addEventListener('click', () => this.advance());
-        $('skip-btn').addEventListener('click', () => this.nextQuestion());
+        $('next-btn').addEventListener('click', () => this.showAnswer());
+        $('skip-btn').addEventListener('click', () => this.grade('none'));
+        $('known-btn').addEventListener('click', () => this.grade('known'));
+        $('unknown-btn').addEventListener('click', () => this.grade('unknown'));
         $('pause-btn').addEventListener('click', () => this.togglePause());
-        $('quit-btn').addEventListener('click', () => this.showStart());
+        $('quit-btn').addEventListener('click', () => this.confirmQuit());
+        $('quit-dialog').addEventListener('close', () => {
+            if ($('quit-dialog').returnValue === 'quit') this.showStart();
+            else this.setPaused(this.pausedBeforeQuit);
+        });
 
+        $('retry-wrong-btn').addEventListener('click', () =>
+            this.beginQuiz(shuffle(this.questions.filter((q, i) => this.grades[i] === 'unknown'))));
         $('retry-btn').addEventListener('click', () => this.startQuiz());
         $('home-btn').addEventListener('click', () => this.showStart());
         $('home-from-all-btn').addEventListener('click', () => this.showStart());
@@ -145,10 +207,15 @@ class HipHopQuizApp {
 
         document.addEventListener('keydown', (e) => {
             if (document.body.dataset.screen !== 'quiz') return;
+            if (document.querySelector('dialog[open]')) return;
             if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
             if (e.code === 'Space' && !e.target.closest('button')) {
                 e.preventDefault();
-                this.advance();
+                if (this.phase === 'question') this.showAnswer();
+            } else if (e.code === 'ArrowLeft' && this.phase === 'answer') {
+                this.grade('unknown');
+            } else if (e.code === 'ArrowRight' && this.phase === 'answer') {
+                this.grade('known');
             } else if (e.code === 'KeyP') {
                 this.togglePause();
             }
@@ -160,6 +227,8 @@ class HipHopQuizApp {
     readSettings() {
         const form = new FormData($('settings'));
         return {
+            version: SETTINGS_VERSION,
+            excludedGroups: [...this.excludedGroups],
             questionCount: Number(form.get('questionCount')),
             timeLimit: Number(form.get('timeLimit')),
             autoNext: form.get('autoNext'),
@@ -170,27 +239,87 @@ class HipHopQuizApp {
     }
 
     saveSettings() {
-        try {
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(this.readSettings()));
-        } catch (error) {
-            console.warn('Failed to save settings:', error);
-        }
+        writeStorage(SETTINGS_KEY, this.readSettings());
     }
 
     loadSettings() {
-        let saved = null;
-        try {
-            saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
-        } catch (error) {
-            console.warn('Failed to load settings:', error);
-        }
+        const saved = readStorage(SETTINGS_KEY);
         if (!saved) return;
-        for (const name of ['questionCount', 'timeLimit', 'autoNext', 'priorityLevel']) {
+        // 예전 기본값(20문제, 5초, 5초)을 그대로 쓰던 사람은 새 기본값으로 옮긴다
+        const untouched = saved.version !== SETTINGS_VERSION && saved.questionCount === 20
+            && saved.timeLimit === 5 && String(saved.autoNext) === '5';
+        const names = untouched
+            ? ['priorityLevel']
+            : ['questionCount', 'timeLimit', 'autoNext', 'priorityLevel'];
+        for (const name of names) {
             const input = document.querySelector(`input[name="${name}"][value="${saved[name]}"]`);
             if (input) input.checked = true;
         }
+        if (Array.isArray(saved.excludedGroups)) this.excludedGroups = new Set(saved.excludedGroups);
         if (saved.scrollSpeed in SCROLL_INTERVALS) $('scroll-speed').value = saved.scrollSpeed;
         if (typeof saved.autoScroll === 'boolean') $('auto-scroll-toggle').checked = saved.autoScroll;
+    }
+
+    // ---- 출제 범위 ----
+
+    questionPool() {
+        const minPriority = this.readSettings().priorityLevel === 'high' ? 10 : 5;
+        return this.quizData.filter(q =>
+            q.priority >= minPriority && !this.excludedGroups.has(groupOf(q)));
+    }
+
+    reviewPool() {
+        return this.quizData.filter(q => this.unknownIds.has(q.id));
+    }
+
+    updateStart() {
+        if (this.quizData.length === 0) return;
+        const available = this.questionPool().length;
+        const { questionCount } = this.readSettings();
+        $('start-btn').disabled = available === 0;
+        $('pool-note').textContent = available === 0
+            ? '고른 분야에는 중요도 높은 문제가 없습니다. 중요도를 보통까지로 바꿔 주세요.'
+            : available < questionCount ? `조건에 맞는 문제가 ${available}개라 ${available}문제만 나옵니다.` : '';
+
+        const review = this.reviewPool().length;
+        $('review-btn').hidden = review === 0;
+        $('review-btn').textContent = `몰랐던 ${review}문제 복습`;
+    }
+
+    renderGroupList() {
+        const groups = [...new Set(this.quizData.map(groupOf))];
+        // 없어진 분야가 저장돼 있으면 버린다
+        this.excludedGroups = new Set(groups.filter(g => this.excludedGroups.has(g)));
+        if (this.excludedGroups.size === groups.length) this.excludedGroups.clear();
+        $('group-list').replaceChildren(...groups.map((name) => {
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            const text = document.createElement('span');
+            input.type = 'checkbox';
+            input.value = name;
+            input.checked = !this.excludedGroups.has(name);
+            text.textContent = name;
+            applySleeve(label, SLEEVES[name] || HOME_SLEEVE);
+            label.append(input, text);
+            return label;
+        }));
+        this.updateGroups();
+    }
+
+    updateGroups() {
+        const inputs = [...$('group-list').querySelectorAll('input')];
+        const chosen = inputs.filter(input => input.checked).map(input => input.value);
+        this.excludedGroups = new Set(inputs.filter(input => !input.checked).map(input => input.value));
+        $('groups-done').disabled = chosen.length === 0;
+        $('groups-toggle').textContent = chosen.length === inputs.length ? '모두 해제' : '모두 선택';
+        $('groups-btn').textContent = chosen.length === inputs.length ? `전체 ${inputs.length}개`
+            : chosen.length > 2 ? `${chosen[0]} 외 ${chosen.length - 1}개` : chosen.join(', ');
+        if (chosen.length > 0) this.saveSettings();
+        this.updateStart();
+    }
+
+    saveProgress() {
+        writeStorage(PROGRESS_KEY, { unknown: [...this.unknownIds], recent: this.recentIds });
     }
 
     // ---- 화면 ----
@@ -201,6 +330,7 @@ class HipHopQuizApp {
         }
         this.stopClock();
         clearInterval(this.scrollTimer);
+        $('deck').classList.remove('flip'); // 다시 보일 때 뒤집기가 재생되지 않게
         document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
         $(`${name}-screen`).classList.add('active');
         document.body.dataset.screen = name;
@@ -209,6 +339,7 @@ class HipHopQuizApp {
 
     showStart() {
         this.showScreen('start');
+        this.updateStart();
         this.setSleeve(HOME_SLEEVE);
         $('side').textContent = 'A';
         $('timer').textContent = '';
@@ -223,12 +354,19 @@ class HipHopQuizApp {
     // ---- 퀴즈 ----
 
     startQuiz() {
-        const { questionCount, priorityLevel } = this.readSettings();
-        const minPriority = priorityLevel === 'high' ? 10 : 5;
+        this.beginQuiz(selectQuestions(
+            this.questionPool(), this.readSettings().questionCount, this.recentIds));
+    }
+
+    startReview() {
+        this.beginQuiz(shuffle(this.reviewPool()).slice(0, this.readSettings().questionCount));
+    }
+
+    beginQuiz(questions) {
+        if (questions.length === 0) return;
         this.saveSettings();
-        this.questions = selectBalancedQuestions(
-            this.quizData.filter(q => q.priority >= minPriority), questionCount);
-        if (this.questions.length === 0) return;
+        this.questions = questions;
+        this.grades = [];
         this.index = 0;
         this.showScreen('quiz');
         this.showQuestion();
@@ -240,16 +378,18 @@ class HipHopQuizApp {
         const group = groupOf(q);
         this.phase = 'question';
         this.setSleeve(SLEEVES[group] || HOME_SLEEVE);
+        this.recentIds = [...this.recentIds.filter(id => id !== q.id), q.id].slice(-RECENT_LIMIT);
+        this.saveProgress();
 
         $('current-question').textContent = this.index + 1;
         $('total-questions').textContent = this.questions.length;
+        this.renderProgress();
         $('question-category').textContent =
             q.subcategory && q.subcategory !== group ? `${group}, ${q.subcategory}` : group;
         $('question-text').textContent = q.question;
         $('question-text').classList.toggle('long', q.question.length > 34);
         $('answer-text').textContent = '';
-        $('next-btn').textContent = '답 보기';
-        $('skip-btn').hidden = false;
+        this.showControls();
         $('side').textContent = 'A';
         window.scrollTo(0, 0);
 
@@ -258,35 +398,92 @@ class HipHopQuizApp {
 
     showAnswer() {
         const q = this.questions[this.index];
+        // 곧 사라질 버튼에 초점이 있었으면 답으로 옮긴다
+        const moveFocus = [$('next-btn'), $('skip-btn')].includes(document.activeElement);
         this.phase = 'answer';
         $('answer-text').textContent = q.answer;
         $('answer-text').classList.toggle('long', q.answer.length > 60);
-        $('next-btn').textContent =
-            this.index + 1 < this.questions.length ? '다음 문제' : '결과 보기';
-        $('skip-btn').hidden = true;
+        this.showControls();
+        if (moveFocus) $('answer-text').focus({ preventScroll: true });
         $('side').textContent = 'B';
         $('answer-text').scrollIntoView({ block: 'nearest' });
         this.flipRecord();
 
-        this.startClock(Number(this.readSettings().autoNext));
+        const seconds = Number(this.readSettings().autoNext);
+        this.startClock(seconds && Math.max(seconds, Math.ceil(q.answer.length / READING_SPEED)));
     }
 
-    advance() {
-        if (this.phase === 'question') this.showAnswer();
-        else this.nextQuestion();
+    showControls() {
+        const answered = this.phase === 'answer';
+        $('next-btn').hidden = answered;
+        $('skip-btn').hidden = answered;
+        $('known-btn').hidden = !answered;
+        $('unknown-btn').hidden = !answered;
     }
 
-    nextQuestion() {
+    grade(grade) {
+        const { id } = this.questions[this.index];
+        this.grades[this.index] = grade;
+        if (grade === 'known') this.unknownIds.delete(id);
+        if (grade === 'unknown') this.unknownIds.add(id);
+        this.saveProgress();
+
         this.index++;
-        if (this.index < this.questions.length) this.showQuestion();
-        else this.showResults();
+        if (this.index < this.questions.length) {
+            this.showQuestion();
+            $('next-btn').focus({ preventScroll: true });
+        } else {
+            this.showResults();
+        }
+    }
+
+    // 제한 시간이 끝났을 때
+    timeUp() {
+        if (this.phase === 'question') this.showAnswer();
+        else this.grade('none');
+    }
+
+    confirmQuit() {
+        this.pausedBeforeQuit = this.paused;
+        this.setPaused(true);
+        $('quit-dialog').returnValue = '';
+        $('quit-dialog').showModal();
+    }
+
+    renderProgress() {
+        $('progress').replaceChildren(...this.questions.map((q, i) => {
+            const step = document.createElement('i');
+            step.className = this.grades[i] || (i === this.index ? 'now' : '');
+            return step;
+        }));
     }
 
     showResults() {
         this.showScreen('result');
-        $('result-count').textContent = this.questions.length;
-        $('question-results').replaceChildren(
-            ...this.questions.map((q, i) => this.createRow(q, i + 1, 'li')));
+        const numbered = this.questions.map((q, i) => ({ q, number: i + 1, grade: this.grades[i] }));
+        const by = grade => numbered.filter(item => item.grade === grade);
+        const unknown = by('unknown').length;
+
+        $('result-score').textContent = `${by('known').length} / ${this.questions.length}`;
+        $('result-note').textContent = '알았음';
+        $('retry-wrong-btn').hidden = unknown === 0;
+        $('retry-wrong-btn').textContent = `몰랐던 ${unknown}문제 다시`;
+
+        const sections = [
+            ['unknown', n => `몰랐던 ${n}문제`],
+            ['none', n => `채점하지 않은 ${n}문제`],
+            ['known', n => `알았던 ${n}문제`]
+        ];
+        $('question-results').replaceChildren(...sections.flatMap(([grade, title]) => {
+            const items = by(grade);
+            if (items.length === 0) return [];
+            const section = document.createElement('section');
+            const heading = document.createElement('h3');
+            section.className = 'result-group';
+            heading.textContent = title(items.length);
+            section.append(heading, ...items.map(({ q, number }) => this.createRow(q, number)));
+            return section;
+        }));
     }
 
     // ---- 타이머와 턴테이블 ----
@@ -306,7 +503,7 @@ class HipHopQuizApp {
             if (this.paused) return;
             this.timeLeft--;
             if (this.timeLeft <= 0) {
-                this.advance();
+                this.timeUp();
                 return;
             }
             $('timer').textContent = this.timeLeft;
@@ -321,9 +518,12 @@ class HipHopQuizApp {
     }
 
     togglePause() {
-        if (this.limit === 0) return;
-        this.paused = !this.paused;
-        this.updatePlaying(!this.paused);
+        if (this.limit > 0) this.setPaused(!this.paused);
+    }
+
+    setPaused(paused) {
+        this.paused = paused;
+        this.updatePlaying(!paused);
     }
 
     updatePlaying(playing) {
@@ -344,8 +544,8 @@ class HipHopQuizApp {
 
     // ---- 목록 ----
 
-    createRow(question, number, tag) {
-        const row = document.createElement(tag);
+    createRow(question, number) {
+        const row = document.createElement('div');
         row.className = 'row';
         applySleeve(row, SLEEVES[groupOf(question)] || HOME_SLEEVE);
         for (const [className, text] of [['num', number], ['q', question.question], ['a', question.answer]]) {
@@ -378,7 +578,7 @@ class HipHopQuizApp {
             const section = document.createElement('section');
             const heading = document.createElement('h3');
             heading.textContent = name;
-            section.append(heading, ...questions.map(q => this.createRow(q, ++number, 'div')));
+            section.append(heading, ...questions.map(q => this.createRow(q, ++number)));
             applySleeve(section, SLEEVES[name] || HOME_SLEEVE);
             list.append(section);
 
