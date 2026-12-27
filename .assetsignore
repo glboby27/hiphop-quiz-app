@@ -1,0 +1,8 @@
+# 허용 목록: 사이트에 필요한 파일만 공개한다
+*
+!index.html
+!styles.css
+!script.js
+!hiphop_quiz_*.json
+hiphop_quiz_999_template.json
+hiphop_quiz_3_a_breaking.json
