@@ -11,9 +11,9 @@
   {
     "category": "힙합댄스의 주요 스타일",
     "subcategory": "와킹",
-    "question": "와킹의 기본 동작들",
+    "question": "와킹 기본 동작 5개 이상 말하기",
     "answer": "트월, 익스텐션, 포즈, 워킹, 네스티, 지골로, 턴, 핸드컨트롤",
-    "priority": 5,
+    "priority": 10,
     "score": 5,
     "id": 3502
   },
