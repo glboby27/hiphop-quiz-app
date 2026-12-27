@@ -16,6 +16,8 @@
 
 ### Cloudflare Workers (현재 사용 중)
 
+`main`에 병합하면 GitHub Actions(`.github/workflows/deploy.yml`)가 자동으로 배포합니다. 저장소 시크릿 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`가 필요합니다. 직접 배포하려면:
+
 ```bash
 npx wrangler deploy
 ```
