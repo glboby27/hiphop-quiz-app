@@ -20,6 +20,8 @@ npx wrangler deploy               # deploy to Cloudflare Workers static assets (
 ./deploy-nginx.sh <key.pem> <ec2-ip>  # deploy to EC2 with Nginx
 ```
 
+Pushing to `main` deploys to Cloudflare through `.github/workflows/deploy.yml`, and GitHub Pages also serves `main`. Changes reach `main` by PR: feature → `develop` → `main`.
+
 On Cloudflare every request goes through `worker.js` first (`run_worker_first`), which redirects http to https and then serves the static asset.
 
 `.assetsignore` is an allowlist: a new file that the site needs must be added there or Cloudflare won't serve it.
