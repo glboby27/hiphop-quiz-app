@@ -2,7 +2,7 @@
   {
     "category": "음악과 리듬",
     "subcategory": "",
-    "question": "리듬 (Rhythm)",
+    "question": "리듬(Rhythm)의 뜻",
     "answer": "음악의 흐름을 만들어내는 요소로, 일정한 간격으로 반복되는 박자",
     "priority": 10,
     "score": 5,
@@ -11,7 +11,7 @@
   {
     "category": "음악과 리듬",
     "subcategory": "",
-    "question": "비트 (Beat)",
+    "question": "비트(Beat)의 뜻",
     "answer": "음악의 기본적인 시간 단위로, 리듬을 구성하는 요소, 킥 드럼과 스네어 드럼 위치를 통해 기본 비트 찾기",
     "priority": 10,
     "score": 5,
