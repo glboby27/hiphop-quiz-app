@@ -41,16 +41,16 @@
                     <legend>문제 수</legend>
                     <div class="options">
                         <label><input type="radio" name="questionCount" value="5"><span>5</span></label>
-                        <label><input type="radio" name="questionCount" value="10"><span>10</span></label>
+                        <label><input type="radio" name="questionCount" value="10" checked><span>10</span></label>
                         <label><input type="radio" name="questionCount" value="15"><span>15</span></label>
-                        <label><input type="radio" name="questionCount" value="20" checked><span>20</span></label>
+                        <label><input type="radio" name="questionCount" value="20"><span>20</span></label>
                     </div>
                 </fieldset>
                 <fieldset>
                     <legend>생각할 시간</legend>
                     <div class="options">
-                        <label><input type="radio" name="timeLimit" value="5" checked><span>5초</span></label>
-                        <label><input type="radio" name="timeLimit" value="10"><span>10초</span></label>
+                        <label><input type="radio" name="timeLimit" value="5"><span>5초</span></label>
+                        <label><input type="radio" name="timeLimit" value="10" checked><span>10초</span></label>
                         <label><input type="radio" name="timeLimit" value="15"><span>15초</span></label>
                         <label><input type="radio" name="timeLimit" value="30"><span>30초</span></label>
                         <label><input type="radio" name="timeLimit" value="60"><span>1분</span></label>
@@ -60,10 +60,10 @@
                 <fieldset>
                     <legend>답 보는 시간</legend>
                     <div class="options">
+                        <label><input type="radio" name="autoNext" value="0" checked><span>채점할 때까지</span></label>
                         <label><input type="radio" name="autoNext" value="3"><span>3초</span></label>
-                        <label><input type="radio" name="autoNext" value="5" checked><span>5초</span></label>
+                        <label><input type="radio" name="autoNext" value="5"><span>5초</span></label>
                         <label><input type="radio" name="autoNext" value="10"><span>10초</span></label>
-                        <label><input type="radio" name="autoNext" value="0"><span>직접 넘기기</span></label>
                     </div>
                 </fieldset>
                 <fieldset>
@@ -73,9 +73,17 @@
                         <label><input type="radio" name="priorityLevel" value="normal"><span>보통까지</span></label>
                     </div>
                 </fieldset>
+                <fieldset>
+                    <legend>분야</legend>
+                    <div class="options">
+                        <button id="groups-btn" class="pick" type="button">전체</button>
+                    </div>
+                </fieldset>
+                <p id="pool-note" class="pool-note" role="status"></p>
                 <p id="load-error" class="load-error" role="alert" hidden>문제를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</p>
                 <div class="actions">
                     <button id="start-btn" class="btn" type="submit" disabled>퀴즈 시작</button>
+                    <button id="review-btn" class="btn quiet" type="button" hidden></button>
                     <button id="view-all-btn" class="btn quiet" type="button" disabled>전체 문제 보기</button>
                 </div>
             </form>
@@ -86,13 +94,16 @@
                 <p class="count"><span id="current-question"></span> / <span id="total-questions"></span></p>
                 <button id="quit-btn" class="btn quiet" type="button">그만하기</button>
             </div>
+            <div id="progress" class="progress" aria-hidden="true"></div>
             <div class="card">
                 <p id="question-category" class="category"></p>
                 <h2 id="question-text"></h2>
-                <div aria-live="polite"><p id="answer-text" class="answer"></p></div>
+                <p id="answer-text" class="answer" tabindex="-1"></p>
             </div>
             <div class="actions">
                 <button id="next-btn" class="btn" type="button" title="스페이스 키">답 보기</button>
+                <button id="unknown-btn" class="btn quiet grade" type="button" title="왼쪽 화살표 키">몰랐음</button>
+                <button id="known-btn" class="btn grade" type="button" title="오른쪽 화살표 키">알았음</button>
                 <button id="pause-btn" class="btn quiet" type="button" title="P 키">일시정지</button>
                 <button id="skip-btn" class="btn quiet" type="button">건너뛰기</button>
             </div>
@@ -100,13 +111,14 @@
 
         <section id="result-screen" class="screen list">
             <div class="list-head">
-                <h2>이번에 나온 <span id="result-count"></span>문제</h2>
+                <h2><span id="result-score" class="score"></span> <span id="result-note" class="score-note"></span></h2>
                 <div class="actions">
-                    <button id="retry-btn" class="btn" type="button">새 문제로 한 번 더</button>
+                    <button id="retry-wrong-btn" class="btn" type="button"></button>
+                    <button id="retry-btn" class="btn quiet" type="button">같은 설정으로 새 퀴즈</button>
                     <button id="home-btn" class="btn quiet" type="button">처음으로</button>
                 </div>
             </div>
-            <ol id="question-results" class="rows"></ol>
+            <div id="question-results"></div>
         </section>
 
         <section id="all-questions-screen" class="screen list">
@@ -128,6 +140,28 @@
             <div id="all-questions-list" class="all-list" tabindex="0" aria-label="전체 문제 목록"></div>
         </section>
     </main>
+
+    <dialog id="groups-dialog" aria-labelledby="groups-title">
+        <form method="dialog">
+            <h2 id="groups-title">출제할 분야</h2>
+            <div id="group-list" class="group-list"></div>
+            <div class="actions">
+                <button id="groups-done" class="btn" type="submit">선택 완료</button>
+                <button id="groups-toggle" class="btn quiet" type="button"></button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="quit-dialog" aria-labelledby="quit-title">
+        <form method="dialog">
+            <h2 id="quit-title">퀴즈를 그만할까요?</h2>
+            <p>채점한 문제는 저장되지만, 이번 퀴즈의 점수는 나오지 않습니다.</p>
+            <div class="actions">
+                <button class="btn" value="stay">계속 풀기</button>
+                <button class="btn quiet" value="quit">그만하기</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
